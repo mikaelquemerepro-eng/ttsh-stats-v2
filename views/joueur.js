@@ -39,16 +39,16 @@ export function render(ctx) {
   </div>
   <section class="card flush"><h2 class="pad">Parties de simple</h2>
     <table class="list sortable">
-      <thead><tr><th>Date</th><th>Division</th><th>Adversaire</th><th>Club</th><th class="num">Pts adv.</th><th class="num">Écart</th>
+      <thead><tr><th class="stick">Date</th><th class="sm-hide">Division</th><th>Adversaire</th><th class="sm-hide">Club</th><th class="num">Pts adv.</th><th class="num">Écart</th>
         <th></th><th>Manches</th><th class="num">Pts FFTT</th></tr></thead>
       <tbody>${p.singles.map(s => `<tr>
-        <td data-v="${s.date}"><a href="${mhref(ctx, s.match, s.phase)}">${fmt.date(s.date)}</a></td>
-        <td class="muted">${esc(s.division_code)}</td>
-        <td>${plink(ctx, s.opp)}${s.perf ? ' <span class="tag good">perf</span>' : s.contre ? ' <span class="tag bad">contre</span>' : ''}</td>
-        <td class="muted small">${esc(s.opp_club)}</td>
+        <td class="stick" data-v="${s.date}"><a href="${mhref(ctx, s.match, s.phase)}">${fmt.date(s.date)}</a></td>
+        <td class="muted sm-hide">${esc(s.division_code)}</td>
+        <td class="nowrap-sm">${plink(ctx, s.opp)}${s.perf ? ' <span class="tag good">perf</span>' : s.contre ? ' <span class="tag bad">contre</span>' : ''}</td>
+        <td class="muted small sm-hide">${esc(s.opp_club)}</td>
         <td class="num">${s.opp_pts || '–'}</td>
         <td class="num" data-v="${s.ecart || 0}">${s.ecart !== null ? fmt.int(s.ecart) : '–'}</td>
-        <td>${wl(s.win)}</td><td>${sets(s.sets)}</td>
+        <td>${wl(s.win)}</td><td class="nowrap">${sets(s.sets)}</td>
         <td class="num ${cls(s.fftt)}" data-v="${s.fftt || 0}">${fmt.signed(s.fftt)}</td></tr>`).join('')}
       </tbody></table></section>`;
 }

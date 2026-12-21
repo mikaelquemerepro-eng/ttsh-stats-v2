@@ -12,7 +12,7 @@ import * as rencontre from './views/rencontre.js';
 
 const VIEWS = { accueil, journees, journee: journees, joueurs, joueur, equipes, equipe, clubs, rencontre };
 const NAV = [
-  ['accueil', 'Accueil'], ['journees', 'Journées'], ['joueurs', 'Joueurs'], ['equipes', 'Équipes'], ['clubs', 'Clubs adverses'],
+  ['accueil', 'Accueil'], ['journees', 'Journées'], ['joueurs', 'Joueurs'], ['equipes', 'Équipes'], ['clubs', 'Clubs adverses', 'Clubs'],
 ];
 const DEFAULT_PAGE = 'accueil';
 
@@ -66,7 +66,7 @@ function renderTop(index, route) {
   document.getElementById('top').innerHTML = `
   <div class="wrap top-in">
     <a class="brand" href="${href(route, { page: DEFAULT_PAGE, id: null, q: {} })}"><img class="logo" src="ttsh-logo.webp" alt="" width="30" height="30">Stats TT</a>
-    <nav>${NAV.map(([p, l]) => `<a href="${href(route, { page: p, id: null, q: {} })}" class="${p === navPage ? 'on' : ''}">${l}</a>`).join('')}</nav>
+    <nav>${NAV.map(([p, l, s]) => `<a href="${href(route, { page: p, id: null, q: {} })}" class="${p === navPage ? 'on' : ''}">${s ? `<span class="lg">${l}</span><span class="sm">${s}</span>` : l}</a>`).join('')}</nav>
     <div class="theme" role="group" aria-label="Thème">
       <button type="button" data-t="light" title="Thème clair" aria-label="Thème clair">☀</button>
       <button type="button" data-t="auto" title="Thème automatique (selon le système)" aria-label="Thème automatique">◐</button>
@@ -162,6 +162,11 @@ async function render() {
     document.title = `${view.title ? view.title(ctx) : 'Statistiques'} · Statistiques TT`;
     bindSortable(main);
     if (view.bind) view.bind(main, ctx);
+    // bandeau de journées qui défile (petits écrans) : amener la journée choisie dans le champ
+    main.querySelectorAll('.chips').forEach(c => {
+      const on = c.querySelector('a.on');
+      if (on && c.scrollWidth > c.clientWidth) c.scrollLeft = on.offsetLeft - c.offsetLeft - (c.clientWidth - on.offsetWidth) / 2;
+    });
   } catch (e) {
     main.innerHTML = `<div class="card alert"><h2>Données indisponibles</h2><p>${esc(e.message)}</p></div>`;
     console.error(e);

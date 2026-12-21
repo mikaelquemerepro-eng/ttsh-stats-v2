@@ -22,13 +22,13 @@ export function render(ctx) {
   <section class="card"><h2>Rencontres</h2>
     <table class="list"><tbody>${t.results.map(r => `<tr><td class="muted">${jlab(ctx, r.phase, r.journee)} · ${fmt.date(r.date)}</td>
       <td>${esc(r.opp)} <span class="muted small">${r.home ? 'dom.' : 'ext.'}</span></td>
-      <td class="num">${r.rencontre ? `<a href="${mhref(ctx, r.rencontre, r.phase)}">${r.score[0]} – ${r.score[1]}</a>` : `${r.score[0]} – ${r.score[1]}`}</td>
+      <td class="num nowrap">${r.rencontre ? `<a href="${mhref(ctx, r.rencontre, r.phase)}">${r.score[0]} – ${r.score[1]}</a>` : `${r.score[0]} – ${r.score[1]}`}</td>
       <td>${res(r.res)}</td></tr>`).join('')}</tbody></table>
   </section>
   <section class="card"><h2>Rendement des joueurs</h2>
     <table class="list sortable">
-      <thead><tr><th>Joueur</th><th class="num">Points</th><th class="num">Renc.</th><th class="num">V–D</th><th class="num">% V</th><th class="num">Perf</th><th class="num">Pts FFTT</th></tr></thead>
-      <tbody>${t.roster.map(p => `<tr><td>${plink(ctx, p)}</td><td class="num">${p.points || '–'}</td><td class="num">${p.rencontres}</td>
+      <thead><tr><th class="stick">Joueur</th><th class="num">Points</th><th class="num">Renc.</th><th class="num">V–D</th><th class="num">% V</th><th class="num">Perf</th><th class="num">Pts FFTT</th></tr></thead>
+      <tbody>${t.roster.map(p => `<tr><td class="stick nowrap">${plink(ctx, p)}</td><td class="num">${p.points || '–'}</td><td class="num">${p.rencontres}</td>
         <td class="num" data-v="${p.v}">${fmt.half(p.v)}–${fmt.half(p.d)}</td>
         <td class="num" data-v="${p.pct || 0}">${fmt.pct(p.pct)}</td>
         <td class="num ${cls(p.perf)}" data-v="${p.perf}">${fmt.perf(p.perf)}</td>

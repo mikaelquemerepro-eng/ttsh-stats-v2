@@ -27,14 +27,14 @@ export function render(ctx) {
   </section>
   <div class="grid2">${side('A', s.team_a)}${side('X', s.team_x)}</div>
   <section class="card flush"><table class="list">
-    <thead><tr><th>#</th><th>${esc(s.team_a)}</th><th>${esc(s.team_x)}</th><th>Manches</th><th class="num">Résultat</th></tr></thead>
+    <thead><tr><th>#</th><th>${esc(s.team_a)}</th><th>${esc(s.team_x)}</th><th>Manches</th><th class="num sm-hide">Résultat</th></tr></thead>
     <tbody>${s.parties.map(p => {
       const ma = p.sets.filter(([a, b]) => a > b).length, mx = p.sets.filter(([a, b]) => b > a).length;
       return `<tr class="${p.double ? 'dbl' : ''}"><td class="muted">${p.numero}</td>
         <td class="${p.score[0] > p.score[1] ? 'strong' : ''}">${names(p.a)}</td>
         <td class="${p.score[1] > p.score[0] ? 'strong' : ''}">${names(p.x)}</td>
-        <td>${p.forfait ? '<span class="tag">forfait</span>' : ''}${sets(p.sets)}</td>
-        <td class="num" title="Manches gagnées – perdues (point de la partie : ${p.score[0]}–${p.score[1]})">${ma} – ${mx}</td></tr>`; }).join('')}
+        <td class="sets-cell">${p.forfait ? '<span class="tag">forfait</span>' : ''}${sets(p.sets)}</td>
+        <td class="num sm-hide" title="Manches gagnées – perdues (point de la partie : ${p.score[0]}–${p.score[1]})">${ma} – ${mx}</td></tr>`; }).join('')}
     </tbody></table></section>
   <div id="corrections">${corr ? `<section class="card corr"><h2>✎ Corrections manuelles</h2>
     <p class="small muted">Cette feuille a été modifiée par rapport au PDF.</p>

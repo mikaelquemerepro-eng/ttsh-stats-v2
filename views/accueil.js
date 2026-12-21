@@ -26,11 +26,11 @@ export function render(ctx) {
   <div class="grid2">
   <section class="card">
     <h2>Résultats de la dernière journée ${o.last ? `<a class="small" href="${jhref(ctx, `${o.last.phase}-${o.last.journee}`)}">détail →</a>` : ''}</h2>
-    <table class="list"><thead><tr><th>Équipe</th><th>Division</th><th>Adversaire</th><th class="num">Score</th><th></th></tr></thead><tbody>
+    <table class="list"><thead><tr><th>Équipe</th><th class="sm-hide">Division</th><th>Adversaire</th><th class="num">Score</th><th></th></tr></thead><tbody>
     ${o.last_results.map(r => `<tr><td>${tlink(ctx, r.team)}</td>
-      <td class="muted" title="${esc(r.division)}">${esc(r.division_name)}</td>
+      <td class="muted sm-hide" title="${esc(r.division)}">${esc(r.division_name)}</td>
       <td>${esc(r.opp)} <span class="muted small">${r.home ? 'dom.' : 'ext.'}</span></td>
-      <td class="num"><a href="${mhref(ctx, r.match, r.phase)}">${r.score[0]} – ${r.score[1]}</a></td><td>${res(r.res)}</td></tr>`).join('')}
+      <td class="num nowrap"><a href="${mhref(ctx, r.match, r.phase)}">${r.score[0]} – ${r.score[1]}</a></td><td>${res(r.res)}</td></tr>`).join('')}
     </tbody></table>
   </section>
   <section class="card">
@@ -44,10 +44,10 @@ export function render(ctx) {
   <section class="card">
     <h2>Meilleures perfs</h2>
     <p class="muted small">Victoires contre un adversaire mieux classé, triées par écart de points.</p>
-    <table class="list"><thead><tr><th>Joueur</th><th class="num">Pts</th><th>Adversaire</th><th class="num">Pts</th><th class="num">Écart</th><th>Manches</th><th>Équipe</th></tr></thead><tbody>
+    <table class="list"><thead><tr><th>Joueur</th><th class="num">Pts</th><th>Adversaire</th><th class="num">Pts</th><th class="num">Écart</th><th class="sm-hide">Manches</th><th class="sm-hide">Équipe</th></tr></thead><tbody>
     ${o.perfs.length ? o.perfs.map(s => `<tr><td>${plink(ctx, s.player)}</td><td class="num">${s.player_pts}</td>
-      <td>${esc(s.opp)} <span class="muted small">${esc(s.opp_club)}</span></td><td class="num">${s.opp_pts}</td>
-      <td class="num pos">+${s.ecart}</td><td>${sets(s.sets)}</td><td class="muted" title="${esc(s.team.name)}">${esc(s.team.short)}</td></tr>`).join('')
+      <td>${esc(s.opp)} <span class="muted small sm-hide">${esc(s.opp_club)}</span></td><td class="num">${s.opp_pts}</td>
+      <td class="num pos">+${s.ecart}</td><td class="nowrap sm-hide">${sets(s.sets)}</td><td class="muted sm-hide" title="${esc(s.team.name)}">${esc(s.team.short)}</td></tr>`).join('')
       : '<tr><td colspan="7" class="muted">Aucune perf.</td></tr>'}
     </tbody></table>
   </section>`;

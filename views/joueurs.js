@@ -18,16 +18,16 @@ const pick = (all, min) => all.filter(p => p.m >= Math.max(min, 0.5));
 function bodyRows(ctx, list, tous) {
   if (!list.length) return '<tr><td colspan="13" class="muted">Aucun joueur ne correspond au filtre.</td></tr>';
   return list.map((p, i) => `<tr>
-    <td class="num muted">${i + 1}</td>
-    <td>${plink(ctx, p)}${p.mute ? ' <span class="tag" title="Muté">M</span>' : ''}</td>
+    <td class="num muted sm-hide">${i + 1}</td>
+    <td class="stick nowrap">${plink(ctx, p)}${p.mute ? ' <span class="tag" title="Muté">M</span>' : ''}</td>
     ${tous ? `<td class="muted">${esc(p.club)}</td>` : ''}
-    <td class="muted small">${esc(p.teams.join(', '))}</td>
+    <td class="muted small sm-hide">${esc(p.teams.join(', '))}</td>
     <td class="num">${p.points || '–'}</td>
     <td class="num" data-v="${p.m}">${fmt.half(p.m)}</td>
     <td class="num" data-v="${p.v}">${fmt.half(p.v)}</td><td class="num" data-v="${p.d}">${fmt.half(p.d)}</td>
     <td class="num" data-v="${p.pct ?? -1}">${fmt.pct1(p.pct)}</td>
     <td class="num" data-v="${p.sets_won - p.sets_lost}">${p.sets_won}-${p.sets_lost}</td>
-    <td class="num" data-v="${p.sets_pct || 0}">${fmt.pct(p.sets_pct)}</td>
+    <td class="num sm-hide" data-v="${p.sets_pct || 0}">${fmt.pct(p.sets_pct)}</td>
     <td class="num ${cls(p.perf)}" data-v="${p.perf}">${fmt.perf(p.perf)}</td>
     <td class="num ${cls(p.fftt)}" data-v="${p.fftt || 0}">${fmt.signed(p.fftt)}</td>
   </tr>`).join('');
@@ -58,9 +58,9 @@ export function render(ctx) {
   </form>
   <section class="card flush"><table class="list sortable">
     <thead><tr>
-      <th class="num">#</th><th>Joueur</th>${tous ? '<th>Club</th>' : ''}<th>Équipe(s)</th><th class="num">Points</th>
+      <th class="num sm-hide">#</th><th class="stick">Joueur</th>${tous ? '<th>Club</th>' : ''}<th class="sm-hide">Équipe(s)</th><th class="num">Points</th>
       <th class="num" title="Un double compte pour ½ match">Matchs</th><th class="num">V</th><th class="num">D</th><th class="num">% V</th>
-      <th class="num">Manches</th><th class="num">% manches</th>
+      <th class="num">Manches</th><th class="num sm-hide">% manches</th>
       <th class="num" title="Écarts de points des perfs − écarts des contre-perfs">Perf</th>
       <th class="num" title="Estimation des points classement (barème FFTT)">Pts FFTT</th>
     </tr></thead>

@@ -63,13 +63,13 @@ function card(ctx, t) {
 
 function table(ctx, rows) {
   return `<section class="card flush"><table class="list sortable">
-    <thead><tr><th>Équipe</th><th>Division</th><th>Poule</th><th class="num">J</th><th class="num">V</th><th class="num">N</th>
+    <thead><tr><th class="stick">Équipe</th><th>Division</th><th class="sm-hide">Poule</th><th class="num">J</th><th class="num">V</th><th class="num">N</th>
       <th class="num">D</th><th class="num">Pts</th><th class="num">Parties</th><th class="num">Diff.</th><th>Forme</th></tr></thead>
     <tbody>${rows.map((t, i) => {
       const diff = t.pour - t.contre;
       return `<tr>
-        <td data-v="${String(i + 1).padStart(4, '0')}">${teamLink(ctx, t)}</td>
-        <td title="${esc(t.division)}">${esc(t.division_name)}</td><td class="muted">${esc(t.poule)}</td>
+        <td class="stick nowrap" data-v="${String(i + 1).padStart(4, '0')}">${teamLink(ctx, t)}</td>
+        <td title="${esc(t.division)}">${esc(t.division_name)}</td><td class="muted sm-hide">${esc(t.poule)}</td>
         <td class="num">${t.J}</td><td class="num">${t.V}</td><td class="num">${t.N}</td><td class="num">${t.D}</td>
         <td class="num strong">${t.pts}</td><td class="num">${t.pour}–${t.contre}</td>
         <td class="num ${diff > 0 ? 'pos' : diff < 0 ? 'neg' : ''}" data-v="${diff}">${fmt.int(diff)}</td>
